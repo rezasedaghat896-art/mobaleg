@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دستیار مبلغ | طراحی مسیر تبلیغی چندروزه</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* فونت کلمه از گوگل فونت */
+        @import url('https://fonts.googleapis.com/css2?family=Kalameh:wght@400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kalameh', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #0ea5e9; /* آب لاجوردی */
+            --secondary-color: #2dd4bf; /* فیروزه‌ای */
+            --dark-color: #0f766e;
+            --light-color: #f0fdfa;
+            --text-color: #334155;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 25px rgba(14, 165, 233, 0.2);
+            --golden-color: #f59e0b;
+            --journey-color: #8b5cf6;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* نوار ناوبری */
+        .navbar {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        .nav-item a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item a:hover, .nav-item a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* هدر صفحه */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--journey-color));
+            color: white;
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+        
+        /* محتوای اصلی */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            color: var(--dark-color);
+            font-size: 2.4rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-color), var(--journey-color));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+        
+        /* بخش طراحی مسیر تبلیغی */
+        .journey-builder {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(14, 165, 233, 0.1));
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            border: 2px solid var(--journey-color);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .journey-builder:before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAgODBoMTgwIiBzdHJva2U9IiM4YjVjZjYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iMTAsMTAiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMjAgNjBoMTYwIiBzdHJva2U9IiMwZWE1ZTkiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iMTUsMTUiIGZpbGw9Im5vbmUiLz48L3N2Zz4=');
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+        }
+        
+        .journey-title {
+            text-align: center;
+            color: var(--journey-color);
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .journey-subtitle {
+            text-align: center;
+            color: var(--dark-color);
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .journey-concept {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border-right: 5px solid var(--journey-color);
+        }
+        
+        .journey-concept h3 {
+            color: var(--journey-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* مراحل طراحی مسیر */
+        .journey-steps {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .journey-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .journey-step {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .journey-step:hover, .journey-step.active {
+            border-color: var(--journey-color);
+            transform: translateY(-5px);
+        }
+        
+        .step-icon {
+            font-size: 2rem;
+            color: var(--journey-color);
+            margin-bottom: 0.8rem;
+        }
+        
+        .step-title {
+            font-size: 1rem;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        /* بخش انتخاب‌های مسیر */
+        .journey-preferences {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .preference-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--light-color);
+        }
+        
+        .preference-title {
+            color: var(--journey-color);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .preference-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+        
+        .preference-option {
+            background: var(--light-color);
+            padding: 1.2rem 1rem;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .preference-option:hover, .preference-option.active {
+            background: var(--journey-color);
+            color: white;
+            border-color: var(--journey-color);
+        }
+        
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .option-desc {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        
+        /* خروجی مسیر */
+        .journey-output {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .journey-roadmap {
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--journey-color);
+        }
+        
+        .roadmap-title {
+            color: var(--journey-color);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .roadmap-days {
+            display: flex;
+            overflow-x: auto;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+        
+        .roadmap-day {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            min-width: 200px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--journey-color);
+        }
+        
+        .day-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--journey-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .day-title {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+            margin-bottom: 0.8rem;
+        }
+        
+        .day-focus {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+        
+        /* محتوای روز */
+        .journey-content {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .journey-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .day-content {
+            background: var(--light-color);
+            border-radius: 10px;
+            padding: 2rem;
+            border-right: 4px solid var(--secondary-color);
+        }
+        
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(14, 165, 233, 0.2);
+        }
+        
+        .day-header h4 {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+        }
+        
+        .day-tag {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .content-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title-small {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .journey-actions {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .btn-journey {
+            background: linear-gradient(to right, var(--journey-color), #7c3aed);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-journey:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(139, 92, 246, 0.3);
+        }
+        
+        /* ایده‌های مسیر آماده */
+        .ready-journeys {
+            margin: 4rem 0;
+        }
+        
+        .journeys-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .ready-journey-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .ready-journey-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .journey-card-header {
+            background: linear-gradient(to right, var(--journey-color), var(--primary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .journey-card-duration {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .journey-card-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .journey-card-audience {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .journey-card-content {
+            padding: 1.5rem;
+        }
+        
+        .journey-card-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .journey-card-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .journey-card-features li:before {
+            content: '✓';
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        /* مقایسه مسیرها برای رده‌های سنی */
+        .age-comparison {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(45, 212, 191, 0.05));
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 4rem 0;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .comparison-table tr:hover {
+            background: var(--light-color);
+        }
+        
+        /* فوتر */
+        .footer {
+            background: linear-gradient(to right, var(--dark-color), var(--journey-color));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        
+        .footer-text {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .footer-tagline {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            font-weight: 600;
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        /* بخش‌های دیگر */
+        .featured-image {
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            margin: 2rem 0;
+            background-size: cover;
+            background-position: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .image-1 {
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3H-iHS9MibInMZmYE5uma1AfgM695ZyD9Zw&s');
+        }
+        
+        .image-2 {
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBGKOxodviWgCe96EflSXcQBzkibjJZsKIvg&s');
+        }
+    </style>
+</head>
+<body>
+    <!-- نوار ناوبری -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="bi bi-journal-bookmark-fill"></i>
+                <span class="logo-text">دستیار مبلغ</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="active">صفحه اصلی</a></li>
+                <li class="nav-item"><a href="#journey">مسیر تبلیغی</a></li>
+                <li class="nav-item"><a href="#ready-journeys">مسیرهای آماده</a></li>
+                <li class="nav-item"><a href="#comparison">مقایسه رده‌های سنی</a></li>
+                <li class="nav-item"><a href="#about">درباره ما</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- هدر صفحه -->
+    <header class="header">
+        <h1>مسیر تبلیغی: طراحی برنامه چندروزه</h1>
+        <p>مبلغ فقط محتوا نمی‌خواهد؛ می‌خواهد بداند امروز چه بگوید، فردا چه، و در پایان مخاطب به کجا برسد</p>
+    </header>
+
+    <!-- محتوای اصلی -->
+    <main class="container">
+        <!-- بخش طراحی مسیر تبلیغی -->
+        <section id="journey" class="journey-builder">
+            <h2 class="journey-title">طراحی مسیر تبلیغی</h2>
+            <p class="journey-subtitle">یک برنامه چندروزه کامل برای تبلیغ مؤثر - فقط ۶ مرحله ساده</p>
+            
+            <div class="journey-concept">
+                <h3>مفهوم کلیدی: «مسیر تبلیغی» (Content Journey)</h3>
+                <p>ایده اصلی سایت از این به بعد این است: مبلغ فقط محتوا نمی‌خواهد؛ می‌خواهد بداند امروز چه بگوید، فردا چه، و در پایان مخاطب به کجا برسد. پس ما به‌جای «مطلب»، مسیر چندروزه طراحی‌شده می‌دهیم.</p>
+            </div>
+            
+            <!-- مراحل طراحی -->
+            <div class="journey-steps">
+                <div class="journey-step active" data-step="1">
+                    <div class="step-icon"><i class="bi bi-people"></i></div>
+                    <div class="step-title">انتخاب مخاطب</div>
+                </div>
+                <div class="journey-step" data-step="2">
+                    <div class="step-icon"><i class="bi bi-calendar-week"></i></div>
+                    <div class="step-title">مدت مسیر</div>
+                </div>
+                <div class="journey-step" data-step="3">
+                    <div class="step-icon"><i class="bi bi-bullseye"></i></div>
+                    <div class="step-title">هدف نهایی</div>
+                </div>
+                <div class="journey-step" data-step="4">
+                    <div class="step-icon"><i class="bi bi-geo-alt"></i></div>
+                    <div class="step-title">فضای اجرا</div>
+                </div>
+                <div class="journey-step" data-step="5">
+                    <div class="step-icon"><i class="bi bi-chat-left-text"></i></div>
+                    <div class="step-title">لحن محتوا</div>
+                </div>
+                <div class="journey-step" data-step="6">
+                    <div class="step-icon"><i class="bi bi-person-badge"></i></div>
+                    <div class="step-title">سطح مبلغ</div>
+                </div>
+            </div>
+            
+            <!-- بخش انتخاب‌ها -->
+            <div id="journey-preferences" class="journey-preferences">
+                <!-- مخاطب -->
+                <div class="preference-section" data-step="1">
+                    <h3 class="preference-title"><i class="bi bi-people"></i> ۱. مخاطب</h3>
+                    <div class="preference-options">
+                        <div class="preference-option" data-value="child-7-10">
+                            <div class="option-title">کودک (۷–۱۰)</div>
+                            <div class="option-desc">مخاطب بازی‌محور، قصه‌پسند</div>
+                        </div>
+                        <div class="preference-option" data-value="teen-11-15">
+                            <div class="option-title">نوجوان (۱۱–۱۵)</div>
+                            <div class="option-desc">مخاطب پرسشگر، دوست‌محور</div>
+                        </div>
+                        <div class="preference-option" data-value="teen-16-18">
+                            <div class="option-title">نوجوان ارشد (۱۶–۱۸)</div>
+                            <div class="option-desc">مخاطب هویت‌جو، انتخابگر</div>
+                        </div>
+                        <div class="preference-option" data-value="youth">
+                            <div class="option-title">جوان</div>
+                            <div class="option-desc">مخاطب چالش‌پذیر، آینده‌نگر</div>
+                        </div>
+                        <div class="preference-option" data-value="family">
+                            <div class="option-title">خانواده</div>
+                            <div class="option-desc">مخاطب مسئولیت‌پذیر، کاربردی</div>
+                        </div>
+                        <div class="preference-option" data-value="general">
+                            <div class="option-title">عمومی</div>
+                            <div class="option-desc">مخاطب ترکیبی، چندنسلی</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مدت مسیر -->
+                <div class="preference-section" data-step="2">
+                    <h3 class="preference-title"><i class="bi bi-calendar-week"></i> ۲. مدت مسیر</h3>
+                    <div class="preference-options">
+                        <div class="preference-option" data-value="3-days">
+                            <div class="option-title">۳ روزه</div>
+                            <div class="option-desc">ایجاد تغییر اولیه</div>
+                        </div>
+                        <div class="preference-option" data-value="5-days">
+                            <div class="option-title">۵ روزه</div>
+                            <div class="option-desc">تغییر نگرش متوسط</div>
+                        </div>
+                        <div class="preference-option" data-value="7-days">
+                            <div class="option-title">۷ روزه</div>
+                            <div class="option-desc">تثبیت باور پایه</div>
+                        </div>
+                        <div class="preference-option" data-value="10-days">
+                            <div class="option-title">۱۰ روزه</div>
+                            <div class="option-desc">آمادگی برای مناسبت</div>
+                        </div>
+                        <div class="preference-option" data-value="13-days">
+                            <div class="option-title">۱۳ روزه</div>
+                            <div class="option-desc">مثلاً ایام فاطمیه</div>
+                        </div>
+                        <div class="preference-option" data-value="30-days">
+                            <div class="option-title">۳۰ روزه</div>
+                            <div class="option-desc">رمضان - تغییر عمیق</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- هدف نهایی -->
+                <div class="preference-section" data-step="3">
+                    <h3 class="preference-title"><i class="bi bi-bullseye"></i> ۳. هدف نهایی مسیر</h3>
+                    <div class="preference-options">
+                        <div class="preference-option" data-value="create-love">
+                            <div class="option-title">ایجاد محبت</div>
+                            <div class="option-desc">افزایش علاقه و دلبستگی</div>
+                        </div>
+                        <div class="preference-option" data-value="correct-view">
+                            <div class="option-title">اصلاح نگرش</div>
+                            <div class="option-desc">تغییر دیدگاه اشتباه</div>
+                        </div>
+                        <div class="preference-option" data-value="change-behavior">
+                            <div class="option-title">تغییر رفتار</div>
+                            <div class="option-desc">ایجاد عادات جدید</div>
+                        </div>
+                        <div class="preference-option" data-value="stabilize-belief">
+                            <div class="option-title">تثبیت باور</div>
+                            <div class="option-desc">عمق بخشیدن به ایمان</div>
+                        </div>
+                        <div class="preference-option" data-value="prepare-event">
+                            <div class="option-title">آمادگی برای مناسبت</div>
+                            <div class="option-desc">آماده‌سازی روحی</div>
+                        </div>
+                        <div class="preference-option" data-value="create-action">
+                            <div class="option-title">ایجاد تصمیم عملی</div>
+                            <div class="option-desc">منجر به اقدام مشخص</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- فضای اجرا -->
+                <div class="preference-section" data-step="4">
+                    <h3 class="preference-title"><i class="bi bi-geo-alt"></i> ۴. فضای اجرا</h3>
+                    <div class="preference-options">
+                        <div class="preference-option" data-value="heyat">
+                            <div class="option-title">هیئت</div>
+                            <div class="option-desc">فضای عاطفی، جمعی</div>
+                        </div>
+                        <div class="preference-option" data-value="mosque">
+                            <div class="option-title">مسجد</div>
+                            <div class="option-desc">فضای رسمی، آموزشی</div>
+                        </div>
+                        <div class="preference-option" data-value="school">
+                            <div class="option-title">مدرسه</div>
+                            <div class="option-desc">فضای ساختاریافته</div>
+                        </div>
+                        <div class="preference-option" data-value="camp">
+                            <div class="option-title">اردو</div>
+                            <div class="option-desc">فضای صمیمی، مشارکتی</div>
+                        </div>
+                        <div class="preference-option" data-value="ektefaf">
+                            <div class="option-title">اعتکاف</div>
+                            <div class="option-desc">فضای معنوی، انفرادی</div>
+                        </div>
+                        <div class="preference-option" data-value="family-space">
+                            <div class="option-title">فضای خانوادگی</div>
+                            <div class="option-desc">غیررسمی، صمیمی</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- لحن محتوا -->
+                <div class="preference-section" data-step="5">
+                    <h3 class="preference-title"><i class="bi bi-chat-left-text"></i> ۵. لحن محتوا</h3>
+                    <div class="preference-options">
+                        <div class="preference-option" data-value="emotional">
+                            <div class="option-title">احساسی</div>
+                            <div class="option-desc">قلب‌محور، تأثیر عاطفی</div>
+                        </div>
+                        <div class="preference-option" data-value="rational">
+                            <div class="option-title">عقلانی</div>
+                            <div class="option-desc">استدلالی، منطق‌محور</div>
+                        </div>
+                        <div class="preference-option" data-value="combined">
+                            <div class="option-title">ترکیبی</div>
+                            <div class="option-desc">تعادل عقل و احساس</div>
+                        </div>
+                        <div class="preference-option" data-value="dialog-based">
+                            <div class="option-title">گفت‌وگومحور</div>
+                            <div class="option-desc">پرسش و پاسخ فعال</div>
+                        </div>
+                        <div class="preference-option" data-value="story-based">
+                            <div class="option-title">داستانی</div>
+                            <div class="option-desc">روایت‌محور، جذاب</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- سطح مبلغ -->
+                <div class="preference-section" data-step="6">
+                    <h3 class="preference-title"><i class="bi bi-person-badge"></i> ۶. سطح مبلغ</h3>
+                    <div class="preference-options">
+                        <div class="preference-option" data-value="beginner">
+                            <div class="option-title">تازه‌کار</div>
+                            <div class="option-desc">متن تقریباً آماده</div>
+                        </div>
+                        <div class="preference-option" data-value="intermediate">
+                            <div class="option-title">متوسط</div>
+                            <div class="option-desc">اسکلت + نکات کلیدی</div>
+                        </div>
+                        <div class="preference-option" data-value="professional">
+                            <div class="option-title">حرفه‌ای</div>
+                            <div class="option-desc">ایده محوری + تیترها</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- دکمه‌های کنترل -->
+            <div class="journey-actions">
+                <button id="start-journey" class="btn-journey">
+                    <i class="bi bi-play-circle"></i>
+                    شروع طراحی مسیر
+                </button>
+                <button id="next-step" class="btn-journey" style="display: none;">
+                    <i class="bi bi-arrow-left"></i>
+                    مرحله بعد
+                </button>
+                <button id="generate-journey" class="btn-journey" style="display: none;">
+                    <i class="bi bi-magic"></i>
+                    تولید مسیر تبلیغی
+                </button>
+            </div>
+            
+            <!-- خروجی مسیر -->
+            <div id="journey-output" class="journey-output">
+                <div class="journey-roadmap">
+                    <h3 class="roadmap-title">نقشه مسیر ۵ روزه</h3>
+                    <p style="text-align: center; margin-bottom: 2rem; color: var(--dark-color);">نوجوان | هدف: اصلاح نگاه به خدا | فضای هیئت</p>
+                    
+                    <div class="roadmap-days">
+                        <div class="roadmap-day">
+                            <div class="day-number">روز ۱</div>
+                            <div class="day-title">شکستن پیش‌فرض غلط</div>
+                            <div class="day-focus">"خدا همیشه ناراضی نیست"</div>
+                        </div>
+                        <div class="roadmap-day">
+                            <div class="day-number">روز ۲</div>
+                            <div class="day-title">ایجاد سوال</div>
+                            <div class="day-focus">"سوال داشتن بی‌ادبی نیست"</div>
+                        </div>
+                        <div class="roadmap-day">
+                            <div class="day-number">روز ۳</div>
+                            <div class="day-title">معرفی نگاه درست</div>
+                            <div class="day-focus">"خدا بیشتر شبیه پدر است"</div>
+                        </div>
+                        <div class="roadmap-day">
+                            <div class="day-number">روز ۴</div>
+                            <div class="day-title">تجربه احساسی</div>
+                            <div class="day-focus">"لحظه‌ای که دلت نرم می‌شود"</div>
+                        </div>
+                        <div class="roadmap-day">
+                            <div class="day-number">روز ۵</div>
+                            <div class="day-title">تصمیم عملی</div>
+                            <div class="day-focus">"از اینجا به بعد چه کار کنیم؟"</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- محتوای روزها -->
+                <div class="journey-content">
+                    <!-- روز ۱ -->
+                    <div class="day-content">
+                        <div class="day-header">
+                            <h4>روز اول: شکستن پیش‌فرض غلط</h4>
+                            <span class="day-tag">ایجاد آگاهی</span>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h5 class="section-title-small"><i class="bi bi-bullseye"></i> هدف تربیتی روز</h5>
+                            <p>شکستن تصور "خدا همیشه ناراضی است" و جایگزینی با "خدا بیشتر منتظر است تا عصبانی"</p>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h5 class="section-title-small"><i class="bi bi-lightbulb"></i> ایده محوری</h5>
+                            <p>مشکل ما با خدا، مشکل "قضاوت دائمی" او نیست، بلکه ناتوانی ما در دیدن "انتظار مهربانانه" اوست.</p>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h5 class="section-title-small"><i class="bi bi-play-circle"></i> شروع پیشنهادی (۳۰ ثانیه اول)</h5>
+                            <p>"تا حالا شده حس کنید همیشه زیر ذره‌بینید؟ فکر کنید هر کار کوچکی ممکنه باعث ناراحتی بشه؟ امروز می‌خوایم ببینیم واقعاً خدا اینجوریه؟"</p>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h5 class="section-title-small"><i class="bi bi-list-check"></i> ۳ نکته کلیدی</h5>
+                            <ul>
+                                <li>خدا قبل از قاضی بودن، پدر است</li>
+                                <li>ناراضی بودن خدا از سر دلسوزی است، نه خشم</li>
+                                <li>هر تذکر خدا نشانه فراموش نشدن ماست</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h5 class="section-title-small"><i class="bi bi-exclamation-triangle"></i> خطرات این جلسه</h5>
+                            <p>از عبارت "خدا اصلاً ناراحت نمی‌شود" پرهیز کنید. باید تعادل را رعایت کرد.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- روز ۲ -->
+                    <div class="day-content">
+                        <div class="day-header">
+                            <h4>روز دوم: سوال داشتن بی‌ادبی نیست</h4>
+                            <span class="day-tag">تعامل</span>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h5 class="section-title-small"><i class="bi bi-bullseye"></i> هدف تربیتی روز</h5>
+                            <p>ایجاد فضای امن برای پرسش و تبدیل سوال از "تهدید" به "فرصت ارتباط"</p>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h5 class="section-title-small"><i class="bi bi-lightbulb"></i> ایده محوری</h5>
+                            <p>خدا از سوال ما نمی‌ترسد، از سکوتِ از سر ترس می‌ترسد.</p>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h5 class="section-title-small"><i class="bi bi-chat-left"></i> تکنیک تعامل</h5>
+                            <p>پرسش باز: "اگر می‌توانستی یک سوال از خدا بپرسی، بدون هیچ ترسی، چه می‌پرسیدی؟"</p>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h5 class="section-title-small"><i class="bi bi-person-circle"></i> مثال نوجوان‌پسند</h5>
+                            <p>داستان حضرت ابراهیم که در قرآن سوال می‌پرسد ولی مؤدبانه: "پروردگارا، این مردگان را چگونه زنده می‌کنی؟"</p>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h5 class="section-title-small"><i class="bi bi-check-circle"></i> جمع‌بندی احساسی</h5>
+                            <p>خدا تو را با سوال‌هایت بیشتر دوست دارد تا با سکوتت.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قالب استاندارد -->
+                <div style="background: #f0fdfa; padding: 2rem; border-radius: 10px; margin-top: 2rem; border-right: 4px solid var(--secondary-color);">
+                    <h4 style="color: var(--dark-color); margin-bottom: 1rem; text-align: center;">قالب استاندارد متن هر روز</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                        <div style="background: white; padding: 1rem; border-radius: 8px;">عنوان روز</div>
+                        <div style="background: white; padding: 1rem; border-radius: 8px;">هدف تربیتی روز</div>
+                        <div style="background: white; padding: 1rem; border-radius: 8px;">ایده محوری</div>
+                        <div style="background: white; padding: 1rem; border-radius: 8px;">شروع پیشنهادی (۳۰ ثانیه اول)</div>
+                        <div style="background: white; padding: 1rem; border-radius: 8px;">بدنه (۳ نکته)</div>
+                        <div style="background: white; padding: 1rem; border-radius: 8px;">تعامل با مخاطب</div>
+                        <div style="background: white; padding: 1rem; border-radius: 8px;">جمع‌بندی احساسی</div>
+                        <div style="background: white; padding: 1rem; border-radius: 8px;">اقدام عملی</div>
+                    </div>
+                </div>
+                
+                <div class="journey-actions">
+                    <button class="btn-journey">
+                        <i class="bi bi-download"></i>
+                        دانلود کامل مسیر (PDF)
+                    </button>
+                    <button class="btn-journey" style="background: var(--primary-color);">
+                        <i class="bi bi-share"></i>
+                        اشتراک با دیگر مبلغین
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- تصویر تبلیغاتی -->
+        <div class="featured-image image-1"></div>
+        
+        <!-- مسیرهای آماده -->
+        <section id="ready-journeys" class="ready-journeys">
+            <h2 class="section-title">مسیرهای آماده برای لانچ سایت</h2>
+            
+            <div class="journeys-grid">
+                <!-- مسیر ۱ -->
+                <div class="ready-journey-card">
+                    <div class="journey-card-header">
+                        <div class="journey-card-duration">۵ روزه</div>
+                        <div class="journey-card-title">آشتی با خدا</div>
+                        <div class="journey-card-audience">نوجوان / جوان</div>
+                    </div>
+                    <div class="journey-card-content">
+                        <p>مسیری برای بازسازی رابطه با خدا پس از احساس فاصله</p>
+                        <ul class="journey-card-features">
+                            <li>احساسی - گفت‌وگویی</li>
+                            <li>تمرکز بر بخشش الهی</li>
+                            <li>اقدام عملی: نامه به خدا</li>
+                            <li>مناسب هیئت و فضای صمیمی</li>
+                        </ul>
+                        <button class="btn-journey" style="width: 100%; margin-top: 1rem;">
+                            مشاهده مسیر
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- مسیر ۲ -->
+                <div class="ready-journey-card">
+                    <div class="journey-card-header">
+                        <div class="journey-card-duration">۷ روزه</div>
+                        <div class="journey-card-title">خانواده امن</div>
+                        <div class="journey-card-audience">والدین</div>
+                    </div>
+                    <div class="journey-card-content">
+                        <p>تبیین جایگاه خانواده در اسلام و راه‌کارهای تحکیم بنیان خانواده</p>
+                        <ul class="journey-card-features">
+                            <li>عقلانی - کاربردی</li>
+                            <li>تمرین‌های عملی خانوادگی</li>
+                            <li>نقش هر عضو خانواده</li>
+                            <li>مناسب جلسات خانوادگی</li>
+                        </ul>
+                        <button class="btn-journey" style="width: 100%; margin-top: 1rem;">
+                            مشاهده مسیر
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- مسیر ۳ -->
+                <div class="ready-journey-card">
+                    <div class="journey-card-header">
+                        <div class="journey-card-duration">۳ روزه</div>
+                        <div class="journey-card-title">من مهم هستم</div>
+                        <div class="journey-card-audience">کودک</div>
+                    </div>
+                    <div class="journey-card-content">
+                        <p>تقویت عزت نفس کودکان بر اساس مفاهیم دینی</p>
+                        <ul class="journey-card-features">
+                            <li>داستان‌محور</li>
+                            <li>فعالیت‌های مشارکتی</li>
+                            <li>نقاشی و بازی‌های آموزشی</li>
+                            <li>مناسب مدارس و مهدکودک‌ها</li>
+                        </ul>
+                        <button class="btn-journey" style="width: 100%; margin-top: 1rem;">
+                            مشاهده مسیر
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- مسیر ۴ -->
+                <div class="ready-journey-card">
+                    <div class="journey-card-header">
+                        <div class="journey-card-duration">۱۰ روزه</div>
+                        <div class="journey-card-title">اعتکاف: قبل، حین، بعد</div>
+                        <div class="journey-card-audience">عمومی</div>
+                    </div>
+                    <div class="journey-card-content">
+                        <p>آمادگی برای اعتکاف، برنامه حین اعتکاف، و تثبیت آثار بعد از آن</p>
+                        <ul class="journey-card-features">
+                            <li>ترکیبی (عقلانی-احساسی)</li>
+                            <li>برنامه روزانه دقیق</li>
+                            <li>مستحبات و آداب ویژه</li>
+                            <li>دفترچه همراه اعتکاف</li>
+                        </ul>
+                        <button class="btn-journey" style="width: 100%; margin-top: 1rem;">
+                            مشاهده مسیر
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- مسیر ۵ -->
+                <div class="ready-journey-card">
+                    <div class="journey-card-header">
+                        <div class="journey-card-duration">۵ روزه</div>
+                        <div class="journey-card-title">امام زمان (عج) از نزدیک</div>
+                        <div class="journey-card-audience">نوجوان ارشد</div>
+                    </div>
+                    <div class="journey-card-content">
+                        <p>معرفی امام زمان به عنوان شخصیتی زنده و تأثیرگذار در زندگی روزمره</p>
+                        <ul class="journey-card-features">
+                            <li>معرفتی - عاطفی</li>
+                            <li>رفع شبهات رایج</li>
+                            <li>وظایف منتظران</li>
+                            <li>مناسب هیئت‌های مهدوی</li>
+                        </ul>
+                        <button class="btn-journey" style="width: 100%; margin-top: 1rem;">
+                            مشاهده مسیر
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- تصویر تبلیغاتی -->
+        <div class="featured-image image-2"></div>
+        
+        <!-- مقایسه رده‌های سنی -->
+        <section id="comparison" class="age-comparison">
+            <h2 class="section-title">تفاوت مسیرها برای رده‌های سنی</h2>
+            <p style="text-align: center; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">یک موضوع واحد (خدا) با بیان و هدف متفاوت برای هر رده سنی</p>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>گروه سنی</th>
+                        <th>تمرکز اصلی</th>
+                        <th>روش بیان</th>
+                        <th>هدف تربیتی</th>
+                        <th>نمونه عنوان</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>کودک</strong><br>(۷-۱۰ سال)</td>
+                        <td>خدا دوست من است</td>
+                        <td>داستان، بازی، نقاشی</td>
+                        <td>ایجاد احساس امنیت و محبت</td>
+                        <td>خدا بهترین دوست من</td>
+                    </tr>
+                    <tr>
+                        <td><strong>نوجوان</strong><br>(۱۱-۱۵ سال)</td>
+                        <td>خدا من را می‌فهمد</td>
+                        <td>گفت‌وگو، پرسش و پاسخ</td>
+                        <td>ایجاد هویت دینی مثبت</td>
+                        <td>خدا حوصله‌ات را دارد</td>
+                    </tr>
+                    <tr>
+                        <td><strong>نوجوان ارشد</strong><br>(۱۶-۱۸ سال)</td>
+                        <td>خدا با انتخاب‌های من کار دارد</td>
+                        <td>چالش فکری، بحث گروهی</td>
+                        <td>تلفیق دین در زندگی واقعی</td>
+                        <td>خدا در سرنوشت تو شریک است</td>
+                    </tr>
+                    <tr>
+                        <td><strong>جوان</strong></td>
+                        <td>خدا در تصمیم‌های بزرگ زندگی</td>
+                        <td>تجربه‌محور، کاربردی</td>
+                        <td>هدایتگر انتخاب‌های سرنوشت‌ساز</td>
+                        <td>خدا در شغل و ازدواج تو</td>
+                    </tr>
+                    <tr>
+                        <td><strong>خانواده</strong></td>
+                        <td>خدا در خانه حضور دارد</td>
+                        <td>عملی، مشارکتی</td>
+                        <td>تحکیم خانواده با محوریت دین</td>
+                        <td>خداوند سومین عضو خانواده</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="font-size: 1.1rem; color: var(--dark-color); max-width: 800px; margin: 0 auto 2rem;">
+                    <strong>نکته کلیدی:</strong> مسیر تبلیغی یکی است، اما بیان و هدف برای هر رده سنی متفاوت طراحی می‌شود.
+                </p>
+                <button class="btn-journey">
+                    <i class="bi bi-download"></i>
+                    دانلود راهنمای کامل تفاوت سنی
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="bi bi-journal-bookmark-fill"></i> دستیار مبلغ
+            </div>
+            <p class="footer-text">
+                این پلتفرم به منظور تسهیل دسترسی مبلغین به محتوای تبلیغی مناسب و با کیفیت طراحی شده است. 
+                با سیستم جدید «مسیر تبلیغی»، مبلغین می‌توانند برنامه‌های چندروزه کامل دریافت کنند.
+            </p>
+            
+            <div class="footer-tagline">
+                تولید شده توسط مبلغین رشته تخصصی تبلیغ
+            </div>
+            
+            <div class="copyright">
+                © کلیه حقوق این وب‌سایت متعلق به مجموعه دستیار مبلغ می‌باشد. | طراحی شده با هدف خدمت‌رسانی به جامعه مبلغین
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // سیستم طراحی مسیر تبلیغی
+        document.addEventListener('DOMContentLoaded', function() {
+            const journeySteps = document.querySelectorAll('.journey-step');
+            const preferenceSections = document.querySelectorAll('.preference-section');
+            const preferenceOptions = document.querySelectorAll('.preference-option');
+            const startBtn = document.getElementById('start-journey');
+            const nextBtn = document.getElementById('next-step');
+            const generateBtn = document.getElementById('generate-journey');
+            const preferencesDiv = document.getElementById('journey-preferences');
+            const outputDiv = document.getElementById('journey-output');
+            
+            let currentStep = 1;
+            let selectedPreferences = {
+                audience: null,
+                duration: null,
+                goal: null,
+                environment: null,
+                tone: null,
+                level: null
+            };
+            
+            // مدیریت کلیک روی مراحل
+            journeySteps.forEach(step => {
+                step.addEventListener('click', function() {
+                    const stepNum = parseInt(this.dataset.step);
+                    if (stepNum <= currentStep) {
+                        showStep(stepNum);
+                    }
+                });
+            });
+            
+            // مدیریت کلیک روی گزینه‌های هر مرحله
+            preferenceOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const parentSection = this.closest('.preference-section');
+                    const stepNum = parseInt(parentSection.dataset.step);
+                    
+                    // حذف انتخاب قبلی از همان بخش
+                    parentSection.querySelectorAll('.preference-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    
+                    // انتخاب گزینه جدید
+                    this.classList.add('active');
+                    
+                    // ذخیره انتخاب
+                    const value = this.dataset.value;
+                    switch(stepNum) {
+                        case 1: selectedPreferences.audience = value; break;
+                        case 2: selectedPreferences.duration = value; break;
+                        case 3: selectedPreferences.goal = value; break;
+                        case 4: selectedPreferences.environment = value; break;
+                        case 5: selectedPreferences.tone = value; break;
+                        case 6: selectedPreferences.level = value; break;
+                    }
+                    
+                    // فعال کردن دکمه مرحله بعد
+                    if (stepNum < 6) {
+                        nextBtn.style.display = 'inline-flex';
+                    } else {
+                        generateBtn.style.display = 'inline-flex';
+                        nextBtn.style.display = 'none';
+                    }
+                });
+            });
+            
+            // شروع طراحی مسیر
+            startBtn.addEventListener('click', function() {
+                preferencesDiv.style.display = 'block';
+                this.style.display = 'none';
+                nextBtn.style.display = 'inline-flex';
+                showStep(1);
+            });
+            
+            // مرحله بعد
+            nextBtn.addEventListener('click', function() {
+                if (currentStep < 6) {
+                    currentStep++;
+                    showStep(currentStep);
+                    
+                    // اسکرول به بخش انتخاب‌ها
+                    preferencesDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    
+                    // مخفی کردن دکمه اگر در مرحله آخر هستیم
+                    if (currentStep === 6) {
+                        nextBtn.style.display = 'none';
+                        generateBtn.style.display = 'inline-flex';
+                    }
+                }
+            });
+            
+            // تولید مسیر
+            generateBtn.addEventListener('click', function() {
+                // بررسی کامل بودن انتخاب‌ها
+                let allSelected = true;
+                for (let key in selectedPreferences) {
+                    if (!selectedPreferences[key]) {
+                        allSelected = false;
+                        break;
+                    }
+                }
+                
+                if (!allSelected) {
+                    alert('لطفا تمام مراحل را کامل کنید');
+                    return;
+                }
+                
+                // نمایش خروجی
+                outputDiv.style.display = 'block';
+                preferencesDiv.style.display = 'none';
+                generateBtn.style.display = 'none';
+                
+                // به‌روزرسانی نقشه مسیر بر اساس انتخاب‌ها
+                updateJourneyOutput();
+                
+                // اسکرول به خروجی
+                outputDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            
+            // نمایش مرحله مشخص
+            function showStep(stepNum) {
+                // به‌روزرسانی مراحل فعال
+                journeySteps.forEach(step => {
+                    const stepNumber = parseInt(step.dataset.step);
+                    step.classList.remove('active');
+                    if (stepNumber <= stepNum) {
+                        step.classList.add('active');
+                    }
+                });
+                
+                // نمایش بخش مربوطه
+                preferenceSections.forEach(section => {
+                    section.style.display = 'none';
+                    if (parseInt(section.dataset.step) === stepNum) {
+                        section.style.display = 'block';
+                    }
+                });
+                
+                currentStep = stepNum;
+            }
+            
+            // به‌روزرسانی خروجی بر اساس انتخاب‌ها
+            function updateJourneyOutput() {
+                // به‌روزرسانی عنوان نقشه مسیر
+                const roadmapTitle = document.querySelector('.roadmap-title');
+                const roadmapDesc = document.querySelector('.roadmap-title + p');
+                
+                // تعیین مدت بر اساس انتخاب
+                let durationText = '';
+                switch(selectedPreferences.duration) {
+                    case '3-days': durationText = '۳ روزه'; break;
+                    case '5-days': durationText = '۵ روزه'; break;
+                    case '7-days': durationText = '۷ روزه'; break;
+                    case '10-days': durationText = '۱۰ روزه'; break;
+                    case '13-days': durationText = '۱۳ روزه'; break;
+                    case '30-days': durationText = '۳۰ روزه'; break;
+                }
+                
+                // تعیین مخاطب
+                let audienceText = '';
+                switch(selectedPreferences.audience) {
+                    case 'child-7-10': audienceText = 'کودک'; break;
+                    case 'teen-11-15': audienceText = 'نوجوان'; break;
+                    case 'teen-16-18': audienceText = 'نوجوان ارشد'; break;
+                    case 'youth': audienceText = 'جوان'; break;
+                    case 'family': audienceText = 'خانواده'; break;
+                    case 'general': audienceText = 'عمومی'; break;
+                }
+                
+                // تعیین هدف
+                let goalText = '';
+                switch(selectedPreferences.goal) {
+                    case 'create-love': goalText = 'ایجاد محبت'; break;
+                    case 'correct-view': goalText = 'اصلاح نگرش'; break;
+                    case 'change-behavior': goalText = 'تغییر رفتار'; break;
+                    case 'stabilize-belief': goalText = 'تثبیت باور'; break;
+                    case 'prepare-event': goalText = 'آمادگی برای مناسبت'; break;
+                    case 'create-action': goalText = 'ایجاد تصمیم عملی'; break;
+                }
+                
+                roadmapTitle.textContent = `نقشه مسیر ${durationText}`;
+                roadmapDesc.textContent = `${audienceText} | هدف: ${goalText}`;
+                
+                // به‌روزرسانی روزهای نقشه مسیر
+                updateRoadmapDays(durationText);
+            }
+            
+            // به‌روزرسانی روزهای نقشه مسیر
+            function updateRoadmapDays(duration) {
+                const roadmapDays = document.querySelector('.roadmap-days');
+                roadmapDays.innerHTML = '';
+                
+                let dayCount = 0;
+                switch(duration) {
+                    case '۳ روزه': dayCount = 3; break;
+                    case '۵ روزه': dayCount = 5; break;
+                    case '۷ روزه': dayCount = 7; break;
+                    case '۱۰ روزه': dayCount = 10; break;
+                    case '۱۳ روزه': dayCount = 13; break;
+                    case '۳۰ روزه': dayCount = 30; break;
+                }
+                
+                // عناوین پیشنهادی برای روزها
+                const dayTitles = [
+                    'شکستن پیش‌فرض غلط',
+                    'ایجاد سوال',
+                    'معرفی نگاه درست',
+                    'تجربه احساسی',
+                    'تصمیم عملی',
+                    'تمرین و تثبیت',
+                    'بازبینی و پیشرفت'
+                ];
+                
+                const dayFocuses = [
+                    'خدا همیشه ناراضی نیست',
+                    'سوال داشتن بی‌ادبی نیست',
+                    'خدا بیشتر شبیه پدر است',
+                    'لحظه‌ای که دلت نرم می‌شود',
+                    'از اینجا به بعد چه کار کنیم؟',
+                    'تمرین امروز: یک قدم کوچک',
+                    'چه تغییری کردی؟'
+                ];
+                
+                for (let i = 1; i <= Math.min(dayCount, 7); i++) {
+                    const day = document.createElement('div');
+                    day.className = 'roadmap-day';
+                    
+                    const dayNumber = document.createElement('div');
+                    dayNumber.className = 'day-number';
+                    dayNumber.textContent = `روز ${i}`;
+                    
+                    const dayTitle = document.createElement('div');
+                    dayTitle.className = 'day-title';
+                    dayTitle.textContent = dayTitles[Math.min(i-1, dayTitles.length-1)];
+                    
+                    const dayFocus = document.createElement('div');
+                    dayFocus.className = 'day-focus';
+                    dayFocus.textContent = dayFocuses[Math.min(i-1, dayFocuses.length-1)];
+                    
+                    day.appendChild(dayNumber);
+                    day.appendChild(dayTitle);
+                    day.appendChild(dayFocus);
+                    roadmapDays.appendChild(day);
+                }
+            }
+            
+            // مدیریت منوی ناوبری
+            const navLinks = document.querySelectorAll('.nav-item a');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        
+                        // حذف کلاس active از همه لینک‌ها
+                        navLinks.forEach(item => item.classList.remove('active'));
+                        
+                        // اضافه کردن کلاس active به لینک کلیک شده
+                        this.classList.add('active');
+                        
+                        // اسکرول به بخش مربوطه
+                        const targetId = this.getAttribute('href').substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
